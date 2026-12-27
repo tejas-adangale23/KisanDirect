@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 550px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; color: #0d47a1; margin-bottom: 20px;"><i class="fas fa-shield-alt"></i> Secure Payment Gateway</h2>
+    
+    <div style="background: #f9f9f9; padding: 15px; border-radius: 6px; text-align: center; margin-bottom: 20px; border: 1px dashed #ccc;">
+        <span style="font-size: 16px; color: #555;">Total Amount to Pay</span><br>
+        <span style="font-size: 28px; font-weight: bold; color: #B12704;">₹{{ total }}</span>
+    </div>
+
+    <form method="POST" action="{{ url_for('payment') }}">
+        <label style="font-weight: bold; margin-bottom: 15px; display: block;">Select Payment Method:</label>
+        
+        <!-- 1. UPI / QR Code Option -->
+        <div style="border: 1px solid #ddd; padding: 12px; border-radius: 6px; margin-bottom: 12px; cursor: pointer;
+        " onclick="selectMethod('upi')">
+            <input type="radio" name="pay_method" value="upi" id="upi_radio" required onchange="togglePaymentFields()"> 
+            <label for="upi_radio" style="font-weight: 600; cursor: pointer;"><i class="fas fa-qrcode" style="color: #4caf50;
+             margin-left: 5px;"></i> UPI / QR Code (GPay, PhonePe, Paytm)</label>
+            
+            <!-- Dynamic QR Code Section -->
+            <div id="upi_section" style="display: none; margin-top: 15px; text-align: center; background: #fdfdfd; padding: 15px;
+             border: 1px solid #eee; border-radius: 4px;">
+                <p style="font-size: 13px; color: #666; margin-bottom: 10px;">Scan QR Code using any UPI App to Pay ₹{{ total }}</p>
+                <!-- Generates live QR code based on total amount -->
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=kisandirect@upi&pn=KisanDirect&am={{ total }}&cu=INR
+                " alt="UPI QR Code" style="border: 5px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 4px;">
+                <p style="font-size: 12px; color: #333; margin-top: 8px; font-weight: bold;">UPI ID: kisandirect@upi</p>
+            </div>
+        </div>
+        
+        <!-- 2. Credit / Debit Card Option -->
+        <div style="border: 1px solid #ddd; padding: 12px; border-radius: 6px; margin-bottom: 12px; 
+        cursor: pointer;" onclick="selectMethod('card')">
+            <input type="radio" name="pay_method" value="card" id="card_radio" onchange="togglePaymentFields()"> 
+            <label for="card_radio" style="font-weight: 600; cursor: pointer;"><i class="fas fa-credit-card" style="color: #1976d2;
+             margin-left: 5px;"></i> Credit / Debit Card</label>
+            
+            <!-- Card Details Input Form -->
+            <div id="card_section" style="display: none; margin-top: 15px; background: #fdfdfd; padding: 15px; border: 1px solid #eee; 
+            border-radius: 4px;">
+                <div style="margin-bottom: 10px;">
+                    <label style="font-size: 12px; font-weight: bold; color: #555;">Card Number</label>
+                    <input type="text" placeholder="4111 2222 3333 4444" maxlength="19" style="width: 100%; 
+                    padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 3px;">
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label style="font-size: 12px; font-weight: code; color: #555;">Expiry Date</label>
+                        <input type="text" placeholder="MM/YY" maxlength="5" style="width: 100%;
+                         padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 3px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="font-size: 12px; font-weight: bold; color: #555;">CVV</label>
+                        <input type="password" placeholder="123" maxlength="3" style="width: 100%;
+                         padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 3px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 3. Cash on Delivery Option -->
+        <div style="border: 1px solid #ddd; padding: 12px; border-radius: 6px; margin-bottom: 20px; cursor: pointer;" onclick="selectMethod('cod')">
+            <input type="radio" name="pay_method" value="cod" id="cod_radio" onchange="togglePaymentFields()"> 
+            <label for="cod_radio" style="font-weight: 600; cursor: pointer;"><i class="fas fa-money-bill-wave" style="color: #f57c00; margin-left: 5px;">
+
+            </i> Cash on Delivery (COD)</label>
+        </div>
+        
+        <button type="submit" style="width: 100%; padding: 15px; background: #4caf50; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 16px; cursor: pointer;">
+            Pay ₹{{ total }} & Place Order
+        </button>
+    </form>
+</div>
+
+<!-- JavaScript to handle showing/hiding payment fields dynamically -->
+<script>
+    function togglePaymentFields() {
+        const upiSection = document.getElementById('upi_section');
+        const cardSection = document.getElementById('card_section');
+        
+        if (document.getElementById('upi_radio').checked) {
+            upiSection.style.display = 'block';
+            cardSection.style.display = 'none';
+        } else if (document.getElementById('card_radio').checked) {
+            cardSection.style.display = 'block';
+            upiSection.style.display = 'none';
+        } else {
+            upiSection.style.display = 'none';
+            cardSection.style.display = 'none';
+        }
+    }
+    function selectMethod(type) {
+        if(type === 'upi') document.getElementById('upi_radio').checked = true;
+        if(type === 'card') document.getElementById('card_radio').checked = true;
+        if(type === 'cod') document.getElementById('cod_radio').checked = true;
+        togglePaymentFields();
+    }
+</script>
+{% endblock %}

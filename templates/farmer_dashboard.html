@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap;">
+    
+    <!-- Left Panel: Add New Product Form -->
+    <div style="flex: 1; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); min-width: 320px;">
+        <h3 style="color: #2e7d32; margin-bottom: 15px;"><i class="fas fa-plus-circle"></i> Add New Product</h3>
+        <form method="POST" action="{{ url_for('dashboard') }}">
+            
+            <!-- Basic Info -->
+            <div style="margin-bottom: 12px;">
+                <label style="font-size: 14px; font-weight: 600;">Product Name</label>
+                <input type="text" name="name" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            <div style="margin-bottom: 12px;">
+                <label style="font-size: 14px; font-weight: 600;">Category</label>
+                <select name="category" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Grains">Grains</option>
+                </select>
+            </div>
+
+            <!-- Retail Pricing (Dynamic Unit) -->
+            <div style="background: #e8f5e9; padding: 10px; border-radius: 4px; margin-bottom: 12px; border-left: 4px solid #2e7d32;">
+                <h4 style="font-size: 13px; color: #2e7d32; margin-bottom: 8px;">Retail Pricing</h4>
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label style="font-size: 12px; font-weight: 600;">M.R.P (₹)</label>
+                        <input type="number" step="0.01" name="mrp_1kg" required style="width: 100%; padding: 6px;
+                         border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="font-size: 12px; font-weight: 600;">Unit</label>
+                        <select name="unit_1kg" required style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px;">
+                            <option value="Kg">Per Kg</option>
+                            <option value="Dozen">Per Dozen</option>
+                            <option value="Piece">Per Piece</option>
+                            <option value="Gram">Per 250g</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="font-size: 12px; font-weight: 600;">Discount (%)</label>
+                        <input type="number" name="discount_1kg" value="0" required style="width: 100%; padding: 6px;
+                         border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wholesale Pricing (Dynamic Unit) -->
+            <div style="background: #fff3e0; padding: 10px; border-radius: 4px; margin-bottom: 12px; border-left: 4px solid #e65100;">
+                <h4 style="font-size: 13px; color: #e65100; margin-bottom: 8px;">Wholesale Pricing</h4>
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label style="font-size: 12px; font-weight: 600;">Bulk M.R.P (₹)</label>
+                        <input type="number" step="0.01" name="mrp_bulk" required style="width: 100%; padding: 6px;
+                         border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="font-size: 12px; font-weight: 600;">Unit</label>
+                        <select name="unit_bulk" required style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px;">
+                            <option value="Quintal">Per Quintal</option>
+                            <option value="Ton">Per Ton</option>
+                            <option value="Box">Per Box/Crate</option>
+                            <option value="Dozen">Per Dozen</option>
+                            <option value="Kg">Per Kg</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="font-size: 12px; font-weight: 600;">Discount (%)</label>
+                        <input type="number" name="discount_bulk" value="0" required style="width: 100%; padding: 6px; 
+                        border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stock & Image (Dynamic Unit) -->
+            <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                <div style="flex: 1.5;">
+                    <label style="font-size: 14px; font-weight: 600;">Total Stock</label>
+                    <input type="number" step="0.01" name="stock" required style="width: 100%; padding: 8px; 
+                    border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div style="flex: 1;">
+                    <label style="font-size: 14px; font-weight: 600;">Stock Unit</label>
+                    <select name="stock_unit" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                        <option value="Kg">Kg</option>
+                        <option value="Quintal">Quintal</option>
+                        <option value="Ton">Ton</option>
+                        <option value="Boxes">Boxes</option>
+                        <option value="Dozen">Dozen</option>
+                        <option value="Pieces">Pieces</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label style="font-size: 14px; font-weight: 600;">Image URL</label>
+                <input type="url" name="image_url" placeholder="https://..." required style="width: 100%; padding: 8px;
+                 border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            
+            <button type="submit" style="width: 100%; padding: 12px; background: #4caf50; color: white; border: none;
+             border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 15px;">
+                <i class="fas fa-upload"></i> Upload Product
+            </button>
+        </form>
+    </div>
+
+    <!-- Right Panel: Active Inventory with Update & Remove Options -->
+    <div style="flex: 1.5; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); min-width: 400px;">
+        <h3 style="color: #0d47a1; margin-bottom: 15px;"><i class="fas fa-box-open"></i> Active Inventory</h3>
+        
+        {% if products %}
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="background-color: #f3f3f3;">
+                        <th style="padding: 12px 10px; border-bottom: 2px solid #ddd;">Product Name</th>
+                        <th style="padding: 12px 10px; border-bottom: 2px solid #ddd;">Pricing</th>
+                        <th style="padding: 12px 10px; border-bottom: 2px solid #ddd;">Stock</th>
+                        <th style="padding: 12px 10px; border-bottom: 2px solid #ddd; text-align: center;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in products %}
+                    <tr>
+                        <td style="padding: 12px 10px; border-bottom: 1px solid #eee; font-weight: 500;">{{ item.name }}</td>
+                        
+                        <!-- Shows dynamic unit from database -->
+                        <td style="padding: 12px 10px; border-bottom: 1px solid #eee;">
+                            <span style="color: #B12704; font-weight: bold;">₹{{ item.mrp_1kg }}</span>
+                             <span style="font-size: 12px; color: #555;">/ {{ item.unit_1kg }}</span><br>
+                            <span style="color: #e65100; font-weight: bold; font-size: 13px;">₹{{ item.mrp_bulk }}</span>
+                             <span style="font-size: 11px; color: #555;">/ {{ item.unit_bulk }}</span>
+                        </td>
+                        
+                        <td style="padding: 12px 10px; border-bottom: 1px solid #eee; color: #2e7d32; font-weight: 600;">
+                            {{ item.stock }} {{ item.stock_unit }}</td>
+                        
+                        <!-- Update & Remove Action Buttons Side-by-Side -->
+                        <td style="padding: 12px 10px; border-bottom: 1px solid #eee; text-align: center;">
+                            <div style="display: flex; gap: 8px; justify-content: center; align-items: center;">
+                                <a href="{{ url_for('edit_product', id=item.id) }}" style="background: #2196F3;
+                                 color: white; text-decoration: none; padding: 6px 12px; border-radius: 4px; font-weight: bold;
+                                  font-size: 13px; transition: 0.2s;">
+                                    <i class="fas fa-edit"></i> Update
+                                </a>
+                                <form action="{{ url_for('delete_product', product_id=item.id) }}" method="POST" style="margin: 0;">
+                                    <button type="submit" style="background: #d32f2f; color: white; border: none;
+                                     padding: 6px 12px; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.2s;
+                                      font-size: 13px;" onclick="return confirm('Are you sure you want to delete this product?');">
+                                        <i class="fas fa-trash-alt"></i> Remove
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 30px 0;">
+            <i class="fas fa-box-open" style="font-size: 40px; color: #ccc; margin-bottom: 10px;"></i>
+            <p style="color: #666; font-size: 15px;">No products added yet. Start by uploading a new product from the left!</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

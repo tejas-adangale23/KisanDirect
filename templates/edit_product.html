@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 800px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 8px;
+ box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <h2 style="color: #2e7d32; margin-bottom: 20px;"><i class="fas fa-edit"></i> Update Product Information</h2>
+    
+    <form method="POST">
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold;">Product Name</label>
+            <input type="text" name="name" value="{{ product.name }}" required style="width: 100%; padding: 10px;
+             border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <label style="font-weight: bold;">Category</label>
+            <select name="category" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="Vegetables" {% if product.category == 'Vegetables' %}selected{% endif %}>Vegetables</option>
+                <option value="Fruits" {% if product.category == 'Fruits' %}selected{% endif %}>Fruits</option>
+                <option value="Grains" {% if product.category == 'Grains' %}selected{% endif %}>Grains</option>
+            </select>
+        </div>
+
+        <h4 style="background: #e8f5e9; padding: 10px; border-radius: 4px; color: #2e7d32;">Retail Pricing (Per 1 Kg)</h4>
+        <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+            <div style="flex: 1;"><label>M.R.P (1 Kg)</label><input type="number" name="mrp_1kg" value="{{ product.mrp_1kg }}" step="0.01" 
+            required style="width: 100%; padding: 10px;"></div>
+ <div style="flex: 1;"><label>Discount % (1 Kg)</label><input type="number" name="discount_1kg" value="{{ product.discount_1kg }}" style="width:
+             100%; padding: 10px;"></div>
+        </div>
+
+        <h4 style="background: #fff3e0; padding: 10px; border-radius: 4px; color: #e65100;">Wholesale/Bulk Pricing (Quintal)</h4>
+        <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+            <div style="flex: 1;"><label>Bulk M.R.P</label><input type="number" name="mrp_bulk" value="{{ product.mrp_bulk }}" step="0.01"
+                 required style="width: 100%; padding: 10px;"></div>
+            <div style="flex: 1;"><label>Bulk Discount %</label><input type="number" name="discount_bulk" value="{{ product.discount_bulk }}
+                " style="width: 100%; padding: 10px;"></div>
+        </div>
+
+        <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+            <div style="flex: 1;"><label style="font-weight: bold;">Total Stock Available</label>
+                <input type="number" name="stock" value="{{ product.stock }}" step="0.01" required style="width: 100%; padding: 10px;">
+            </div>
+            <div style="flex: 1;"><label style="font-weight: bold;">Image URL</label>
+                <input type="text" name="image_url" value="{{ product.image_url }}" required style="width: 100%; padding: 10px;">
+            </div>
+        </div>
+
+        <button type="submit" style="width: 100%; padding: 12px; background: #2e7d32; color: white; border: none;
+         border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 16px;">Update Product</button>
+    </form>
+</div>
+{% endblock %}

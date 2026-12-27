@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    
+    @media print {
+        
+        .nav-right { display: none !important; }
+        
+        
+        .brand-kisan { color: #000 !important; background: transparent !important; }
+        .submenu-bar a { color: #000 !important; font-weight: 800 !important; }
+        .nav-search { display: none !important; }
+        
+        
+        body { background: white !important; }
+        .container { background: transparent !important; box-shadow: none !important; border: none !important; margin: 0 !important;
+             padding: 0 !important;}
+        
+        
+        .offer-banner, #ai-chat-widget, .side-graphic-left, .side-graphic-right, .no-print { display: none !important; }
+    }
+
+    
+    .invoice-card {
+        background: white;
+        max-width: 550px;
+        margin: 20px auto;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        padding: 30px 40px;
+        position: relative;
+        font-family: Arial, sans-serif;
+    }
+    
+    
+    .invoice-top-bar {
+        position: absolute;
+        top: 0; left: 20px; right: 20px;
+        height: 5px;
+        background-color: #2e7d32;
+        border-radius: 0 0 4px 4px;
+    }
+    
+    .invoice-header { text-align: center; margin-top: 15px; }
+    .invoice-header h1 { color: #2e7d32; font-size: 26px; margin: 0; display: flex; align-items: center;
+         justify-content: center; gap: 10px; }
+    .invoice-header p { color: #555; font-size: 13px; margin: 10px 0 25px 0; }
+    
+  
+    .dashed-line { border-top: 1.5px dashed #ccc; margin: 20px 0; }
+    
+    .invoice-details-title { font-weight: 900; font-size: 16px; color: #111; margin-bottom: 15px; }
+    .details-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.8; color: #333; }
+    .details-table td:first-child { font-weight: bold; color: #111; width: 140px; }
+    
+    
+    .text-green { color: #2e7d32; font-weight: bold; }
+    
+    
+    .total-section { text-align: center; margin-top: 30px; }
+    .total-section p { color: #777; font-size: 14px; margin: 0 0 5px 0; }
+    .total-section h2 { color: #c0392b; font-size: 26px; font-weight: 900; margin: 0; }
+    
+    
+    .action-buttons { display: flex; justify-content: center; gap: 30px; margin-top: 40px; }
+    .action-btn { text-decoration: none; font-size: 13px; font-weight: bold; display: flex; align-items: center; 
+        gap: 6px; cursor: pointer; border: none; background: none; }
+    .btn-print { color: #888; }
+    .btn-track { color: #b8860b; }
+    .btn-home { color: #111; }
+</style>
+
+<div class="invoice-card">
+    <div class="invoice-top-bar"></div>
+    
+    <div class="invoice-header">
+        <h1><i class="fas fa-check-circle"></i> Order Confirmed!</h1>
+        <p>Thank you for shopping directly with farmers on KisanDirect.</p>
+    </div>
+    
+    <div class="dashed-line"></div>
+    
+    <div class="invoice-details-title">Invoice Details</div>
+    
+    <table class="details-table">
+        <tr>
+            <td>Order ID:</td>
+            <td>#KD20260{{ order.id }}</td>
+        </tr>
+        <tr>
+            <td>Date:</td>
+            <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') if order.created_at else '2026-09-26 08:12' }}</td>
+        </tr>
+        <tr>
+            <td>Customer Name:</td>
+            <td>{{ session.get('user_name') }}</td>
+        </tr>
+        <tr>
+            <td>Payment Method:</td>
+            <td class="text-green">{{ order.payment_method }}</td>
+        </tr>
+        <tr>
+            <td>Order Status:</td>
+            <td class="text-green">{{ order.status }}</td>
+        </tr>
+    </table>
+    
+    <div class="total-section">
+        <p>Total Amount</p>
+        <h2>₹{{ total }}</h2>
+    </div>
+    
+  
+    <div class="action-buttons no-print">
+        <button onclick="window.print()" class="action-btn btn-print"><i class="fas fa-print"></i> Print Bill</button>
+        
+        <!-- 🚀 FIXED: Track Order button aatta direct order.id ghevun track_order page var jael -->
+        <a href="{{ url_for('track_order', order_id=order.id) }}" class="action-btn btn-track"><i class="fas fa-truck">
+            
+        </i> Track Order</a>
+        
+        <a href="{{ url_for('home') }}" class="action-btn btn-home"><i class="fas fa-home"></i> Home</a>
+    </div>
+</div>
+{% endblock %}

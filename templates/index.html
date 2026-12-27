@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+<h2 style="color: #0F1111; margin-bottom: 30px; font-size: 26px; text-align: center;">Digital Market - Today's Fresh Produce</h2>
+
+{% if products %}
+
+<!-- ================= 🥬 VEGETABLES SECTION ================= -->
+<div class="category-section">
+    <h2 class="category-title">🥬 Fresh Vegetables</h2>
+    <div class="product-grid">
+        {% for product in products if product.category == 'Vegetables' %}
+        <div class="product-card">
+            {% if product.discount_1kg > 0 %}
+            <div class="discount-badge">{{ product.discount_1kg }}% OFF</div>
+            {% endif %}
+            
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-img">
+            <h3 class="product-title">{{ product.name }}</h3>
+            
+            <div class="pricing-container">
+                <div class="retail-price">
+                    <span class="price-label" style="color: #2e7d32;">Retail</span>
+                    <span class="price-amt" style="color: #B12704;">₹{{ product.selling_price_1kg }}</span>
+                    {% if product.discount_1kg > 0 %}
+                    <span style="font-size: 11px; text-decoration: line-through; color: #888; margin-left: 4px;">₹{{ product.mrp_1kg }}</span>
+                    {% endif %}
+                    <span class="price-unit" style="display: block;">/ {{ product.unit_1kg }}</span>
+                </div>
+                <div class="bulk-price">
+                    <span class="price-label" style="color: #e65100;">Wholesale</span>
+                    <span class="price-amt" style="color: #e65100;">₹{{ product.selling_price_bulk }}</span>
+                    {% if product.discount_bulk > 0 %}
+                    <span style="font-size: 11px; text-decoration: line-through; color: #888; margin-left: 4px;">₹{{ product.mrp_bulk }}</span>
+                    {% endif %}
+                    <span class="price-unit" style="display: block;">/ {{ product.unit_bulk }}</span>
+                </div>
+            </div>
+            
+            <div class="farmer-info">
+                <span><i class="fas fa-tractor"></i> Farmer</span>
+                <span><i class="fas fa-box"></i> {{ product.stock }} {{ product.stock_unit }}</span>
+            </div>
+            
+            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn-add-cart"><i class="fas fa-eye"></i> View Options & Buy</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ================= 🍎 FRUITS SECTION ================= -->
+<div class="category-section">
+    <h2 class="category-title">🍎 Fresh Fruits</h2>
+    <div class="product-grid">
+        {% for product in products if product.category == 'Fruits' %}
+        <div class="product-card">
+            {% if product.discount_1kg > 0 %}
+            <div class="discount-badge">{{ product.discount_1kg }}% OFF</div>
+            {% endif %}
+            
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-img">
+            <h3 class="product-title">{{ product.name }}</h3>
+            
+            <div class="pricing-container">
+                <div class="retail-price">
+                    <span class="price-label" style="color: #2e7d32;">Retail</span>
+                    <span class="price-amt" style="color: #B12704;">₹{{ product.selling_price_1kg }}</span>
+                    {% if product.discount_1kg > 0 %}
+                    <span style="font-size: 11px; text-decoration: line-through; color: #888; margin-left: 4px;">₹{{ product.mrp_1kg }}</span>
+                    {% endif %}
+                    <span class="price-unit" style="display: block;">/ {{ product.unit_1kg }}</span>
+                </div>
+                <div class="bulk-price">
+                    <span class="price-label" style="color: #e65100;">Wholesale</span>
+                    <span class="price-amt" style="color: #e65100;">₹{{ product.selling_price_bulk }}</span>
+                    {% if product.discount_bulk > 0 %}
+                    <span style="font-size: 11px; text-decoration: line-through; color: #888; margin-left: 4px;">₹{{ product.mrp_bulk }}</span>
+                    {% endif %}
+                    <span class="price-unit" style="display: block;">/ {{ product.unit_bulk }}</span>
+                </div>
+            </div>
+            
+            <div class="farmer-info">
+                <span><i class="fas fa-tractor"></i> Farmer</span>
+                <span><i class="fas fa-box"></i> {{ product.stock }} {{ product.stock_unit }}</span>
+            </div>
+            
+            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn-add-cart"><i class="fas fa-eye"></i> View Options & Buy</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ================= 🌾 GRAINS & PULSES SECTION ================= -->
+<div class="category-section">
+    <h2 class="category-title">🌾 Grains & Pulses</h2>
+    <div class="product-grid">
+        {% for product in products if product.category == 'Grains' %}
+        <div class="product-card">
+            {% if product.discount_1kg > 0 %}
+            <div class="discount-badge">{{ product.discount_1kg }}% OFF</div>
+            {% endif %}
+            
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-img">
+            <h3 class="product-title">{{ product.name }}</h3>
+            
+            <div class="pricing-container">
+                <div class="retail-price">
+                    <span class="price-label" style="color: #2e7d32;">Retail</span>
+                    <span class="price-amt" style="color: #B12704;">₹{{ product.selling_price_1kg }}</span>
+                    {% if product.discount_1kg > 0 %}
+                    <span style="font-size: 11px; text-decoration: line-through; color: #888; margin-left: 4px;">₹{{ product.mrp_1kg }}</span>
+                    {% endif %}
+                    <span class="price-unit" style="display: block;">/ {{ product.unit_1kg }}</span>
+                </div>
+                <div class="bulk-price">
+                    <span class="price-label" style="color: #e65100;">Wholesale</span>
+                    <span class="price-amt" style="color: #e65100;">₹{{ product.selling_price_bulk }}</span>
+                    {% if product.discount_bulk > 0 %}
+                    <span style="font-size: 11px; text-decoration: line-through; color: #888; margin-left: 4px;">₹{{ product.mrp_bulk }}</span>
+                    {% endif %}
+                    <span class="price-unit" style="display: block;">/ {{ product.unit_bulk }}</span>
+                </div>
+            </div>
+            
+            <div class="farmer-info">
+                <span><i class="fas fa-tractor"></i> Farmer</span>
+                <span><i class="fas fa-box"></i> {{ product.stock }} {{ product.stock_unit }}</span>
+            </div>
+            
+            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn-add-cart"><i class="fas fa-eye"></i> View Options & Buy</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% else %}
+<div style="text-align: center; padding: 50px; background: rgba(255,255,255,0.8); border-radius: 8px; margin-top: 20px;">
+    <h3 style="color: #555;">No products available right now. Farmers will add them soon! 🌱</h3>
+</div>
+{% endif %}
+{% endblock %}

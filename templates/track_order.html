@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 600px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 8px;
+ box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <h2 style="color: #0F1111; margin-bottom: 10px;"><i class="fas fa-box" style="color: #2e7d32;"></i> Order Tracking</h2>
+    <p style="color: #555; font-size: 14px; margin-bottom: 25px;">Order ID: <b>#{{ order.id }}</b>
+         | Payment: <b>{{ order.payment_method }}</b></p>
+    
+    <div style="display: flex; justify-content: space-between; position: relative; margin: 40px 0; text-align: center;">
+        <div style="flex: 1; position: relative;">
+            <div style="width: 30px; height: 30px; background: #4caf50; color: white; border-radius: 50%;
+             display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-weight: bold;">✓</div>
+            <span style="font-size: 12px; font-weight: bold; color: #333;">Order Placed</span>
+        </div>
+        <div style="flex: 1; position: relative;">
+            <div style="width: 30px; height: 30px; background: #4caf50; color: white; border-radius: 50%;
+             display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-weight: bold;">✓</div>
+            <span style="font-size: 12px; font-weight: bold; color: #333;">Packed</span>
+        </div>
+        <div style="flex: 1; position: relative;">
+            <div style="width: 30px; height: 30px; background: #ff9800; color: white; border-radius: 50%;
+             display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-weight: bold;">⏳</div>
+            <span style="font-size: 12px; font-weight: bold; color: #ff9800;">Out for Delivery</span>
+        </div>
+        <div style="flex: 1; position: relative;">
+            <div style="width: 30px; height: 30px; background: #ccc; color: white; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-weight: bold;">•</div>
+            <span style="font-size: 12px; font-weight: bold; color: #777;">Delivered</span>
+        </div>
+    </div>
+
+    <div style="background: #f9f9f9; padding: 15px; border-radius: 6px; border-left: 4px solid #2e7d32; margin-bottom: 20px;">
+        <p style="margin: 0; font-size: 14px; color: #333;"><b>Current Status:</b> {{ order.status }}</p>
+        <p style="margin: 5px 0 0 0; font-size: 12px; color: #666;">Your fresh farm products are being prepared for dispatch.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="{{ url_for('home') }}" style="padding: 10px 20px; background: #ffd814; color: #0F1111; text-decoration: none;
+         border-radius: 20px; font-weight: bold;">Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 700px; margin: 40px auto; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); 
+padding: 30px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.5);">
+    
+    <div style="text-align: center; border-bottom: 2px solid #e0e0e0; padding-bottom: 20px; margin-bottom: 20px;">
+        <i class="fas fa-user-circle" style="font-size: 80px; color: #2e7d32; margin-bottom: 10px;"></i>
+        <h2 style="margin: 0; color: #0f1111;">{{ user.name }}</h2>
+        <p style="color: #ff9800; font-weight: bold; margin: 5px 0 0 0;">
+            {% if user.role == 'Farmer' %}<i class="fas fa-tractor"></i> Farmer Account{% else %}<i class="fas fa-user">
+
+            </i> Customer Account{% endif %}
+        </p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 15px;">
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #2e7d32;">
+            <p style="margin: 0 0 5px 0; font-size: 13px; color: #777;">Email ID</p>
+            <h4 style="margin: 0; color: #333;">{{ user.email }}</h4>
+        </div>
+        
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #2e7d32;">
+            <p style="margin: 0 0 5px 0; font-size: 13px; color: #777;">Mobile Number</p>
+            <h4 style="margin: 0; color: #333;">+91 {{ user.mobile }}</h4>
+        </div>
+
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #2e7d32;">
+            <p style="margin: 0 0 5px 0; font-size: 13px; color: #777;">Delivery Address</p>
+            <h4 style="margin: 0; color: #333;">{{ user.address }}</h4>
+            <p style="margin: 5px 0 0 0; color: #555;">{{ user.city }}, {{ user.state }} - <strong>{{ user.pincode }}</strong></p>
+        </div>
+    </div>
+    
+    <div style="margin-top: 30px; text-align: center;">
+        <a href="#" onclick="openLogoutModal()" style="background: #d32f2f; color: white; padding: 12px 25px; border: none;
+         border-radius: 6px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block;">
+            <i class="fas fa-sign-out-alt"></i> Logout from Profile
+        </a>
+    </div>
+</div>
+{% endblock %}
